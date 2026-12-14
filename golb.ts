@@ -254,7 +254,8 @@ const buildSingleFile = async (
         .replace(`input-menu-${oneEntry.parentSlug}"`, `input-menu-${oneEntry.parentSlug}" checked`);
     const htmlMenu = `<nav>\n${correctMenu}\n</nav>`.replace("<ul>", `<ul class="open-nav">`);
     const htmlNoExt = oneEntry.htmlName.replace(".html", "");
-    let headData = `<link rel="canonical" href="https://golb.n4n5.dev/${htmlNoExt}" />\n<title>golb | ${oneEntry.data.title}</title>`;
+    const htmlNoExtClean = htmlNoExt === "index" ? "" : htmlNoExt;
+    let headData = `<link rel="canonical" href="https://golb.n4n5.dev/${htmlNoExtClean}" />\n<title>golb | ${oneEntry.data.title}</title>`;
     let finalFile = "";
     if (oneEntry.filePath.endsWith(".md")) {
         const data = oneEntry.data;
