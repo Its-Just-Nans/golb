@@ -199,9 +199,10 @@ const makeHTMLMenu = (menu: Array<MenuEntry>, { offset = 1, number = 0, compact 
     for (const oneEntry of menu) {
         if (oneEntry.files === null) {
             html.push(addToHtml(`<li id="menu-${oneEntry.slug}">`, offset + 2));
-            const htmlLink = linkHtml ? oneEntry.htmlName : oneEntry.htmlName.replace(".html", "");
+            const htmlLink = oneEntry.htmlName === "index.html" ? "" : oneEntry.htmlName;
+            const htmlLinkClean = linkHtml ? htmlLink : htmlLink.replace(".html", "");
             html.push(addToHtml(
-                `<a href="./${htmlLink}">${oneEntry.sidebarName}</a>`,
+                `<a href="./${htmlLinkClean}">${oneEntry.sidebarName}</a>`,
                 offset + 3
             ));
             html.push(addToHtml(`<span></span>`, offset + 3));
